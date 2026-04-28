@@ -5,7 +5,7 @@ import s3fs
 """
 This script takes every 100 lines of the AWS file and outputs into local drive.
 """
-bucket="walmart-east-2-usama/"
+bucket="amzn-info-inflation/"
 path = "walmart_laptops_2018"
 s3 = s3fs.S3FileSystem()
 df = pq.ParquetDataset('s3://'+bucket+path, filesystem=s3).read_pandas().to_pandas()

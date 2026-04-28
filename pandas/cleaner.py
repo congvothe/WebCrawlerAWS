@@ -48,7 +48,7 @@ def main():
     #Creating pandas dataframes
     dataframes = []
     for yr in year:
-        data = [pd.read_parquet("s3://output-east-2-usama/"+f) for f in filenames[yr]]
+        data = [pd.read_parquet("s3://amzn-info-inflation/"+f) for f in filenames[yr]]
         df = pd.concat(data,ignore_index=True)
         #inserting a yr column
         df.insert(2,'year',yr)
